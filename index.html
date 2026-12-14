@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>AvtoServis – onlayn yozilish va xizmat tarixi</title>
+<meta name="claude:search" content="Avtoservisga onlayn yozilish va avtomobil xizmat tarixi veb-sayti. Ro‘yxatdan o‘tish va login-parol bilan kirish, mijoz va administrator paneli. Mijoz kun, xizmat va bo‘sh vaqtni tanlab bandlov qiladi, tizim ish o‘rinlari bandligini tekshirib tasdiqlaydi yoki rad etib yaqin vaqtlarni taklif qiladi. Avtomobil raqami bo‘yicha tarix va administrator paneli bor.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#e9edf0;--card:#fff;--ink:#17212b;--mut:#5a6876;--pri:#0f5c8a;--priS:#dcebf5;--sig:#f5b700;--ok:#167a45;--okS:#e0f4e9;--bad:#b3261e;--badS:#fcebea;--line:#cfd7de;--dis:#eef1f4;--bf:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--card:#18222c;--ink:#e8eef4;--mut:#9aabba;--pri:#5eb0e8;--priS:#173a52;--sig:#f5b700;--ok:#4cc58a;--okS:#12301f;--bad:#ff8a80;--badS:#3a1816;--line:#2b3946;--dis:#202c38;--bf:#0f161d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--card:#18222c;--ink:#e8eef4;--mut:#9aabba;--pri:#5eb0e8;--priS:#173a52;--sig:#f5b700;--ok:#4cc58a;--okS:#12301f;--bad:#ff8a80;--badS:#3a1816;--line:#2b3946;--dis:#202c38;--bf:#0f161d;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.top{background:var(--ink);color:var(--bg);padding:12px 16px;border-bottom:4px solid var(--sig)}
+.top div{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.top b{font-size:20px;letter-spacing:.01em}
+nav{display:flex;gap:4px}
+nav button{background:transparent;color:inherit;border:0;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on{background:var(--sig);color:#17212b;font-weight:700}
+main{max-width:960px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h1{font-size:26px;line-height:1.2;margin:4px 0 4px}h2{font-size:19px;margin:0 0 8px}h3{font-size:14px;margin:16px 0 8px;color:var(--mut)}
+p{margin:4px 0}.mut{color:var(--mut);font-size:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.opt{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:8px;font:inherit;cursor:pointer}
+.chip{padding:8px 12px}.chip.sel,.opt.sel{border-color:var(--pri);background:var(--priS);font-weight:600}
+.opt{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:10px 12px;margin-bottom:8px}.opt small{display:block;color:var(--mut);font-weight:400}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.slot{padding:8px 4px;text-align:center;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;line-height:1.25}
+.slot i{display:block;font-style:normal;font-size:11px;letter-spacing:2px;color:var(--pri)}
+.slot.sel{background:var(--sig);border-color:var(--sig);color:#17212b;font-weight:700}.slot.sel i{color:#17212b}
+.slot:disabled{background:var(--dis);color:var(--mut);cursor:not-allowed}.slot:disabled i{color:var(--mut)}
+.slot.full{border-style:dashed}
+.btn{padding:12px 18px;border:0;border-radius:8px;background:var(--pri);color:var(--bf);font:inherit;font-weight:600;cursor:pointer;margin:10px 8px 0 0}
+.btn.sec{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}.btn.sm{padding:6px 10px;margin:0 6px 0 0;font-size:14px}.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn:focus-visible,.chip:focus-visible,.slot:focus-visible,.opt:focus-visible,input:focus-visible,nav button:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
+input{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:var(--card);color:var(--ink)}
+input.err{border-color:var(--bad)}.errmsg{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+.res{border-radius:10px;padding:16px;margin-bottom:14px;border:2px solid}.res.ok{background:var(--okS);border-color:var(--ok)}.res.bad{background:var(--badS);border-color:var(--bad)}
+.res h2{margin-bottom:6px}.res.ok h2{color:var(--ok)}.res.bad h2{color:var(--bad)}
+dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;font-size:15px}dt{color:var(--mut)}dd{margin:0;font-weight:600}
+.badge{display:inline-block;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:700;background:var(--priS);color:var(--pri)}.badge.ok{background:var(--okS);color:var(--ok)}.badge.x{background:var(--badS);color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;border-left:4px solid var(--line);padding:6px 0 6px 12px;margin-bottom:10px}
+.row.p{border-color:var(--pri)}.row.d{border-color:var(--ok)}
+.sms{font-size:13px;background:var(--card);border:1px dashed var(--ok);border-radius:8px;padding:8px 10px;margin-top:10px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}.stat{flex:1;min-width:120px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px}.stat b{font-size:24px;display:block}
+footer{max-width:960px;margin:0 auto;padding:4px 16px 24px;font-size:13px;color:var(--mut)}footer label{display:inline;margin:0;color:inherit}footer input{width:auto}
+[hidden]{display:none!important}
+label.chk{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;margin:12px 0 0}label.chk input{width:auto}.btn.bad{background:var(--bad);color:var(--bf)}.auth{max-width:440px;margin:24px auto 0}button.stat{font:inherit;color:inherit;text-align:left;cursor:pointer}button.stat.on{border-color:var(--pri);background:var(--priS)}button.stat:focus-visible{outline:3px solid var(--sig);outline-offset:2px}.who{margin:0 6px 0 14px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="top"><div><b>🔧 AvtoServis</b><nav id="nav"></nav></div></div>
+<main id="v"></main>
+<footer><p>Ish vaqti: 09:00–18:00, yakshanba dam olish kuni. Servisda 2 ta ish o‘rni bor. Ma’lumotlar va hisoblar shu brauzerda saqlanadi.</p></footer>
+<script>
+var POSTS=2,OPEN=540,CLOSE=1080;
+var SV=[["Moy almashtirish",30,180000],["Kompyuter diagnostikasi",45,120000],["Tormoz kolodkalari",60,250000],["Gʻildirak balansirovkasi",40,100000],["Texnik koʻrik",90,300000]];
+var MON=["yan","fev","mar","apr","may","iyn","iyl","avg","sen","okt","noy","dek"],WD=["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];
+var st={tab:"book",step:1,date:null,start:null,svc:0,form:{plate:"",model:"",phone:""},res:null,pf:"",atab:"login",user:null,fails:0,lock:0,err:""};
+var DB=null,KEY="as_v3",SESS="as_sess3";
+function hp(p,u){var s=u+"|avtoservis|"+p,a=0xdeadbeef,b=0x41c6ce57,c,i;for(i=0;i<s.length;i++){c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+ a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+function iso(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function fd(s){var d=new Date(s+"T00:00");return d.getDate()+"-"+MON[d.getMonth()]+", "+WD[d.getDay()]}
+function hm(m){return("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(i){return document.getElementById(i)}
+function days(n){var a=[],d=new Date();while(a.length<n){d=new Date(d.getTime()+864e5);if(d.getDay()!==0)a.push(iso(d))}return a}
+function load(){if(DB)return DB;try{var r=localStorage.getItem(KEY);if(r){DB=JSON.parse(r);return DB}}catch(e){}
+ var t=days(3)[0];
+ DB={users:[{u:"admin",role:"admin",name:"Administrator",phone:"",h:hp("admin123","admin")},{u:"mijoz",role:"client",name:"Muhammadjon Isomiddinov",phone:"+998901234567",h:hp("mijoz123","mijoz")}],
+ bookings:[{id:"AS-1001",date:t,start:720,svc:2,plate:"10B123CD",model:"Nexia 3",phone:"+998901112233",owner:"",status:"Rejalashtirilgan"},{id:"AS-1002",date:t,start:720,svc:0,plate:"30C456EF",model:"Spark",phone:"+998935556677",owner:"",status:"Rejalashtirilgan"},{id:"AS-1003",date:t,start:600,svc:1,plate:"01X222YY",model:"Malibu",phone:"+998977778899",owner:"",status:"Rejalashtirilgan"},
+ {id:"AS-0990",date:"2026-09-12",start:600,svc:0,plate:"01A777AA",model:"Chevrolet Cobalt",phone:"+998901234567",owner:"mijoz",status:"Bajarildi",km:48210},{id:"AS-0950",date:"2026-03-03",start:660,svc:2,plate:"01A777AA",model:"Chevrolet Cobalt",phone:"+998901234567",owner:"mijoz",status:"Bajarildi",km:41900}]};save();return DB}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function me(){return st.user?load().users.filter(function(x){return x.u===st.user})[0]:null}
+function used(date,s,dur){return load().bookings.filter(function(b){return b.date===date&&b.status==="Rejalashtirilgan"&&b.start<s+dur&&s<b.start+SV[b.svc][1]}).length}
+function freePosts(date,s,dur){return POSTS-used(date,s,dur)}
+function fits(s,dur){return s+dur<=CLOSE}
+function ok(date,s,dur){return fits(s,dur)&&freePosts(date,s,dur)>0}
+function starts(){var a=[];for(var m=OPEN;m<CLOSE;m+=30)a.push(m);return a}
+function norm(p){return p.toUpperCase().replace(/\s/g,"")}
+function check(){var dur=SV[st.svc][1];
+ if(!fits(st.start,dur))return"Xizmat davomiyligi ("+dur+" daqiqa) ish vaqti tugashidan (18:00) oshib ketadi.";
+ if(freePosts(st.date,st.start,dur)<1)return hm(st.start)+" vaqtida barcha ish oʻrinlari band.";return null}
+function suggest(){var dur=SV[st.svc][1];return starts().filter(function(s){return ok(st.date,s,dur)}).sort(function(a,b){return Math.abs(a-st.start)-Math.abs(b-st.start)}).slice(0,2).sort(function(a,b){return a-b})}
+function money(n){return String(n).replace(/\B(?=(\d{3})+$)/g," ")+" soʻm"}
+function kmf(n){return String(n).replace(/\B(?=(\d{3})+$)/g," ")+" km"}
+function inp(id,l,t,v,ac,cap){return'<label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+(t||"text")+'" value="'+esc(v||"")+'" autocomplete="'+(ac||"off")+'" autocapitalize="'+(cap||"off")+'" autocorrect="off" spellcheck="false">'}
+function pn(v){var d=v.replace(/\D/g,"");return d.length===9?"998"+d:d}
+function nav(){var u=me(),h="";
+ if(u){var t=u.role==="admin"?[["abook","Bandlovlar"],["ahist","Tarix"],["ausers","Foydalanuvchilar"]]:[["book","Yozilish"],["hist","Mening tarixim"]];
+  h=t.map(function(x){return'<button data-a="tab" data-v="'+x[0]+'" class="'+(st.tab===x[0]?"on":"")+'">'+x[1]+"</button>"}).join("")+'<span class="who">'+(u.role==="admin"?'<span class="badge">Administrator</span>':esc(u.name.split(" ")[0]))+'</span><button data-a="logout">Chiqish</button>'}
+ $("nav").innerHTML=h}
+/* ---------- auth ---------- */
+var SP='<label class="chk"><input type="checkbox" data-a="showpw"> Parolni ko‘rsatish</label>';
+function vAuth(){var t=st.atab,tabs=[["login","Kirish"],["reg","Roʻyxatdan oʻtish"],["admin","Administrator"]],h='<div class="auth"><h1>AvtoServis</h1><p class="mut">Avtoservisga onlayn yozilish va xizmat tarixi</p><div class="chips" style="margin:14px 0">'+tabs.map(function(x){return'<button class="chip'+(t===x[0]?" sel":"")+'" data-a="atab" data-v="'+x[0]+'">'+x[1]+"</button>"}).join("")+'</div><div class="card">',E='<div class="errmsg" id="ae" role="alert"></div>';
+ if(t==="login")h+="<h2>Mijoz kirishi</h2>"+inp("lu","Login","text","","username")+inp("lp","Parol","password","","current-password")+SP+E+'<button class="btn" data-a="login" data-main="1">Kirish</button><p class="mut">Hisobingiz yo‘qmi? “Ro‘yxatdan o‘tish” ni tanlang.</p>';
+ else if(t==="reg")h+="<h2>Yangi hisob yaratish</h2>"+inp("rn","Ism va familiya","text","","name","words")+inp("rph","Telefon","tel","+998","tel")+inp("ru","Login (kamida 3 belgi)","text","","username")+inp("rp","Parol (kamida 4 belgi)","password","","new-password")+inp("rp2","Parolni takrorlang","password","","new-password")+SP+E+'<button class="btn" data-a="register" data-main="1">Hisob yaratish</button>';
+ else h+="<h2>Administrator kirishi</h2><p class=\"mut\">Bu bo‘lim faqat servis xodimlari uchun.</p>"+inp("au","Login","text","","username")+inp("ap","Parol","password","","current-password")+SP+E+'<button class="btn" data-a="alogin" data-main="1">Administrator sifatida kirish</button>';
+ return h+"</div></div>"}
+function setErr(m,id){[].forEach.call(document.querySelectorAll(".auth input"),function(i){i.className=""});var e=$("ae");if(e)e.textContent=m;if(id&&$(id)){$(id).className="err";$(id).focus()}return false}
+function doLogin(admin){var iu=admin?"au":"lu",ip=admin?"ap":"lp",lu=$(iu).value.trim().toLowerCase(),lp=$(ip).value.trim(),now=Date.now();
+ setErr("");
+ if(now<st.lock)return setErr("Juda ko‘p urinish. "+Math.ceil((st.lock-now)/1000)+" soniyadan keyin qayta urining.");
+ if(!lu)return setErr("Loginni kiriting.",iu);
+ if(!lp)return setErr("Parolni kiriting.",ip);
+ var u=load().users.filter(function(x){return x.u===lu})[0];
+ if(!u||u.h!==hp(lp,lu)){st.fails++;if(st.fails>=5){st.lock=now+30000;st.fails=0}$(ip).value="";return setErr("Login yoki parol noto‘g‘ri. Parolni qayta kiriting.",ip)}
+ if(admin&&u.role!=="admin")return setErr("Bu hisob administrator emas. “Kirish” bo‘limidan foydalaning.",iu);
+ if(!admin&&u.role==="admin")return setErr("Administratorlar “Administrator” bo‘limidan kirishi kerak.",iu);
+ st.fails=0;enter(u);return true}
+function enter(u){st.user=u.u;try{localStorage.setItem(SESS,u.u)}catch(e){}
+ st.tab=u.role==="admin"?"abook":"book";st.step=1;st.start=null;st.res=null;
+ var last=load().bookings.filter(function(b){return b.owner===u.u}).pop();st.form={plate:last?last.plate:"",model:last?last.model:"",phone:u.phone||""};st.pf=""}
+function doReg(){var n=$("rn").value.trim(),ph=pn($("rph").value),u=$("ru").value.trim().toLowerCase(),p=$("rp").value.trim(),p2=$("rp2").value.trim();
+ setErr("");
+ if(n.length<3)return setErr("Ism va familiyani kiriting.","rn");
+ if(!/^998\d{9}$/.test(ph))return setErr("Telefon raqamini +998 90 123 45 67 ko‘rinishida kiriting.","rph");
+ if(!/^[\p{L}\d_.\-]{3,20}$/u.test(u))return setErr("Login 3–20 belgidan iborat bo‘lsin: harf, raqam yoki _ . - (bo‘sh joysiz).","ru");
+ if(load().users.some(function(x){return x.u===u}))return setErr("Bu login band. Boshqa login tanlang.","ru");
+ if(p.length<4)return setErr("Parol kamida 4 belgidan iborat bo‘lsin.","rp");
+ if(p!==p2){$("rp2").value="";return setErr("Parollar bir xil emas. Takrorlashni qayta kiriting.","rp2")}
+ var nu={u:u,role:"client",name:n,phone:"+"+ph,h:hp(p,u)};load().users.push(nu);save();enter(nu);return true}
+/* ---------- client ---------- */
+function vBook(){var D=days(7);if(!st.date)st.date=D[0];var sv=SV[st.svc],dur=sv[1],h="";
+ if(st.step===1){
+  h='<h1>Xizmatga yozilish</h1><p class="mut">Kunni, xizmatni va bo‘sh vaqtni tanlang. Nuqtalar — bo‘sh ish o‘rinlari soni.</p><div class="card grid"><div><h3>Kun</h3><div class="chips">'+D.map(function(d){return'<button class="chip'+(d===st.date?" sel":"")+'" data-a="date" data-v="'+d+'">'+fd(d)+"</button>"}).join("")+'</div><h3>Xizmat</h3>'+SV.map(function(s,i){return'<button class="opt'+(i===st.svc?" sel":"")+'" data-a="svc" data-v="'+i+'"><span>'+s[0]+"<small>"+s[1]+" daq · "+money(s[2])+"</small></span><span>"+(i===st.svc?"●":"○")+"</span></button>"}).join("")+
+  '</div><div><h3>Boshlanish vaqti</h3><div class="slots">'+starts().map(function(s){var f=fits(s,dur)?freePosts(st.date,s,dur):0,dis=f<1;
+   return'<button class="slot'+(st.start===s?" sel":"")+(f<1?" full":"")+'" data-a="slot" data-v="'+s+'"'+(dis?" disabled":"")+">"+hm(s)+"<i>"+(f<1?(fits(s,dur)?"band":"sigʻmaydi"):"●".repeat(f)+"○".repeat(POSTS-f))+"</i></button>"}).join("")+'</div></div></div><button class="btn" data-a="to2"'+(st.start===null?" disabled":"")+">Davom etish</button>"}
+ else if(st.step===2){var f=st.form;
+  h='<h1>Yozilish shakli</h1><div class="card"><p><b>'+sv[0]+"</b> · "+fd(st.date)+", "+hm(st.start)+"–"+hm(st.start+dur)+' <button class="btn sm sec" data-a="back1">O‘zgartirish</button></p>'+inp("pl","Avtomobil raqami (01 A 777 AA)","text",f.plate)+inp("md","Model","text",f.model)+inp("ph","Telefon","tel",f.phone,"tel")+'<div class="errmsg" id="er"></div><button class="btn" data-a="send" data-main="1">Yozilishni tasdiqlash</button><button class="btn sec" data-a="back1">Orqaga</button></div>'}
+ else if(st.res.ok){var b=st.res.b;
+  h='<div class="res ok"><h2>✓ Yozilish tasdiqlandi</h2><p>Bandlov '+b.id+' xizmat tarixingizga “Rejalashtirilgan” holatida qo‘shildi.</p><dl><dt>Xizmat</dt><dd>'+sv[0]+"</dd><dt>Sana, vaqt</dt><dd>"+fd(b.date)+", "+hm(b.start)+"</dd><dt>Avtomobil</dt><dd>"+esc(b.model)+" · "+esc(b.plate)+"</dd><dt>Narx</dt><dd>"+money(sv[2])+'</dd></dl><div class="sms">SMS → '+esc(b.phone)+": “AvtoServis: "+fd(b.date)+", "+hm(b.start)+" ga yozilishingiz tasdiqlandi. №"+b.id+"”</div></div>"+
+  '<button class="btn" data-a="gohist">Xizmat tarixini ko‘rish</button><button class="btn sec" data-a="again">Yangi yozilish</button>'}
+ else{var sg=st.res.sg;
+  h='<div class="res bad"><h2>✗ Yozilish rad etildi</h2><p><b>Sabab:</b> '+st.res.why+"</p><p><b>Keyingi amal:</b> "+(sg.length?"eng yaqin bo‘sh vaqtlardan birini tanlang.":"boshqa kunni tanlang — bu kunda mos bo‘sh vaqt qolmadi.")+'</p></div><div class="chips">'+sg.map(function(s){return'<button class="chip" data-a="pick" data-v="'+s+'">'+hm(s)+"</button>"}).join("")+'</div><button class="btn sec" data-a="again">Boshqa kun yoki xizmat tanlash</button>'}
+ return h}
+function rows(L,adm){return L.length?L.map(function(b){var c=b.status==="Bajarildi"?"ok":b.status==="Rejalashtirilgan"?"":"x";return'<div class="row '+(c==="ok"?"d":c===""?"p":"")+'"><div><b>'+SV[b.svc][0]+'</b> <span class="badge '+c+'">'+b.status+'</span><p class="mut">'+fd(b.date)+" "+b.date.slice(0,4)+" · "+hm(b.start)+" · "+esc(b.model)+" "+esc(b.plate)+(b.km?" · "+kmf(b.km):"")+(adm?" · "+esc(b.phone):"")+'</p></div><span class="mut">'+b.id+"</span></div>"}).join(""):'<p class="mut">Hozircha yozuv yo‘q.</p>'}
+function srt(a,b){return(b.date+hm(b.start)).localeCompare(a.date+hm(a.start))}
+function vHist(){var L=load().bookings.filter(function(b){return b.owner===st.user}),pl=[];L.forEach(function(b){if(pl.indexOf(b.plate)<0)pl.push(b.plate)});
+ var sh=L.filter(function(b){return!st.pf||b.plate===st.pf}).sort(srt);
+ return'<h1>Mening xizmat tarixim</h1>'+(pl.length>1?'<div class="chips" style="margin:10px 0"><button class="chip'+(!st.pf?" sel":"")+'" data-a="pf" data-v="">Hammasi</button>'+pl.map(function(p){return'<button class="chip'+(st.pf===p?" sel":"")+'" data-a="pf" data-v="'+esc(p)+'">'+esc(p)+"</button>"}).join("")+"</div>":"")+'<div class="card">'+rows(sh)+'</div><button class="btn" data-a="tab" data-v="book">Yangi yozilish</button>'}
+/* ---------- admin ---------- */
+function sb(k,n,l){var o=st.panel===k;return'<button class="stat'+(o?" on":"")+'" data-a="panel" data-v="'+k+'" aria-expanded="'+(o?"true":"false")+'"><b>'+n+"</b>"+l+" "+(o?"▲":"▼")+"</button>"}
+function cRow(u,d){var L=d.bookings.filter(function(b){return b.owner===u.u}),pl=[];L.forEach(function(b){if(pl.indexOf(b.plate)<0)pl.push(b.plate)});var id=esc(u.u);
+ return'<div class="row d"><div><b>'+esc(u.name)+'</b><p class="mut">login: '+id+(u.phone?" · "+esc(u.phone):"")+(pl.length?" · "+pl.map(esc).join(", "):"")+" · "+L.length+' ta bandlov</p></div><div>'+
+ (st.del===u.u?'<span class="mut">O‘chirilsinmi? Kutilayotgan bandlovlari bekor qilinadi.</span> <button class="btn sm bad" data-a="delyes" data-v="'+id+'">Ha, o‘chirish</button><button class="btn sm sec" data-a="delno">Bekor</button>'
+ :'<input id="np'+id+'" type="text" placeholder="Yangi parol" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" style="width:130px;margin-right:6px;padding:6px"><button class="btn sm" data-a="setpw" data-v="'+id+'">Parolni o‘zgartirish</button><button class="btn sm sec" data-a="delask" data-v="'+id+'">O‘chirish</button>')+"</div></div>"}
+function noteH(){return st.note?'<p class="res '+(st.nbad?"bad":"ok")+'" role="status" style="padding:8px 12px;margin:0 0 10px">'+esc(st.note)+"</p>":""}
+function cUser(v){var d=load(),u=d.users.filter(function(x){return x.u===v&&x.role==="client"})[0];return u?[d,u]:null}
+function setPw(v){var r=cUser(v);if(!r)return;var p=($("np"+v)||{value:""}).value.trim();
+ if(p.length<4){st.note="Yangi parol kamida 4 belgidan iborat bo‘lsin.";st.nbad=true;return}
+ r[1].h=hp(p,r[1].u);save();st.note=r[1].name+" uchun parol o‘zgartirildi.";st.nbad=false}
+function delUser(v){var r=cUser(v);if(!r)return;var d=r[0];d.bookings.forEach(function(b){if(b.owner===v){if(b.status==="Rejalashtirilgan")b.status="Bekor qilindi";b.owner=""}});
+ d.users=d.users.filter(function(x){return x.u!==v});save();st.del=null;st.note=r[1].name+" o‘chirildi.";st.nbad=false}
+function vAdmin(){var d=load(),up=d.bookings.filter(function(b){return b.status==="Rejalashtirilgan"}).sort(function(a,b){return srt(b,a)}),dn=d.bookings.filter(function(b){return b.status==="Bajarildi"}).sort(srt),cl=d.users.filter(function(u){return u.role==="client"}),h,pn=st.panel;
+ if(pn==="up")h="<h2>Kutilayotgan bandlovlar</h2>"+(up.length?up.map(function(b){return'<div class="row p"><div><b>'+fd(b.date)+", "+hm(b.start)+"–"+hm(b.start+SV[b.svc][1])+"</b> · "+SV[b.svc][0]+'<p class="mut">'+esc(b.model)+" · "+esc(b.plate)+" · "+esc(b.phone)+" · "+b.id+'</p></div><div><input id="km'+b.id+'" placeholder="Probeg, km" inputmode="numeric" style="width:120px;margin-right:6px;padding:6px"><button class="btn sm" data-a="done" data-v="'+b.id+'">Bajarildi</button><button class="btn sm sec" data-a="cancel" data-v="'+b.id+'">Bekor qilish</button></div></div>'}).join(""):'<p class="mut">Kutilayotgan bandlov yo‘q.</p>');
+ else if(pn==="done")h="<h2>Bajarilgan ishlar</h2>"+rows(dn,1);
+ else if(pn==="cl")h="<h2>Mijozlar</h2>"+noteH()+(cl.length?cl.map(function(u){return cRow(u,d)}).join(""):'<p class="mut">Hozircha mijoz yo‘q.</p>');
+ else if(pn==="posts"){var per=[[],[]],bu={};up.forEach(function(b){var x=bu[b.date]=bu[b.date]||[0,0],e=b.start+SV[b.svc][1],i=x[0]<=b.start?0:x[1]<=b.start?1:0;x[i]=e;per[i].push(b)});
+  h='<h2>Ish o‘rinlari bandligi</h2><p class="mut">Ish vaqti 09:00–18:00. Kutilayotgan bandlovlar ish o‘rinlari bo‘yicha taqsimlangan.</p><div class="grid">'+per.map(function(L,i){return"<div><h3>Ish o‘rni "+(i+1)+" · "+L.length+" ta bandlov</h3>"+(L.length?L.map(function(b){return'<div class="row p"><div><b>'+fd(b.date)+", "+hm(b.start)+"–"+hm(b.start+SV[b.svc][1])+"</b> · "+SV[b.svc][0]+'<p class="mut">'+esc(b.model)+" · "+esc(b.plate)+"</p></div></div>"}).join(""):'<p class="mut">Bo‘sh.</p>')+"</div>"}).join("")+"</div>"}
+ return'<h1>Administrator paneli</h1><div class="stats">'+sb("up",up.length,"kutilayotgan bandlov")+sb("done",dn.length,"bajarilgan ish")+sb("cl",cl.length,"mijoz")+sb("posts",POSTS,"ish o‘rni")+"</div>"+(h?'<div class="card">'+h+"</div>":'<p class="mut">Ro‘yxatni ko‘rish uchun yuqoridagi kartalardan birini bosing.</p>')+'<button class="btn sec" data-a="reset">Namuna ma’lumotlarini tiklash</button>'}
+function vAHist(){return'<h1>Barcha xizmat tarixi</h1><div class="card">'+rows(load().bookings.filter(function(b){return b.status!=="Rejalashtirilgan"}).sort(srt),1)+"</div>"}
+function vUsers(){var d=load(),ad=d.users.filter(function(u){return u.role==="admin"}),cl=d.users.filter(function(u){return u.role==="client"});
+ return'<h1>Foydalanuvchilar</h1>'+noteH()+'<div class="card"><h2>Administratorlar</h2>'+ad.map(function(u){return'<div class="row p"><div><b>'+esc(u.name)+'</b> <span class="badge">administrator</span><p class="mut">login: '+esc(u.u)+"</p></div></div>"}).join("")+'</div><div class="card"><h2>Mijozlar ('+cl.length+")</h2>"+(cl.length?cl.map(function(u){return cRow(u,d)}).join(""):'<p class="mut">Hozircha mijoz yo‘q.</p>')+"</div>"}
+function draw(){var u=me();nav();
+ var map={book:vBook,hist:vHist,abook:vAdmin,ahist:vAHist,ausers:vUsers};
+ $("v").innerHTML=!u?vAuth():(u.role==="admin")!==(/^a/.test(st.tab))?(st.tab=u.role==="admin"?"abook":"book",map[st.tab]()):map[st.tab]()}
+function send(){var f=st.form,e="",el;
+ f.plate=$("pl").value;f.model=$("md").value;f.phone=$("ph").value;
+ var p=norm(f.plate),ph=pn(f.phone);
+ ["pl","ph"].forEach(function(i){$(i).className=""});
+ if(!/^(\d{2}[A-Z]\d{3}[A-Z]{2}|\d{5}[A-Z]{3})$/.test(p)){e="Avtomobil raqamini 01 A 777 AA ko‘rinishida kiriting.";el="pl"}
+ else if(!/^998\d{9}$/.test(ph)){e="Telefon raqamini +998 90 123 45 67 ko‘rinishida kiriting.";el="ph"}
+ if(e){$("er").textContent=e;$(el).className="err";return}
+ var why=check();
+ if(why){st.res={ok:false,why:why,sg:suggest()};st.step=3;return}
+ var L=load().bookings,b={id:"AS-"+(1000+L.length+1),date:st.date,start:st.start,svc:st.svc,plate:p,model:f.model||"—",phone:"+"+ph,owner:st.user,status:"Rejalashtirilgan"};
+ L.push(b);save();st.res={ok:true,b:b};st.step=3}
+document.addEventListener("click",function(ev){var t=ev.target.closest("[data-a]");if(!t)return;var a=t.dataset.a,v=t.dataset.v,u=me();
+ if(a!=="setpw"&&a!=="delyes"){st.note="";if(a!=="delask"&&a!=="delno")st.del=null}
+ if(a==="showpw"){["lp","ap","rp","rp2"].forEach(function(i){var e=$(i);if(e)e.type=t.checked?"text":"password"});return}
+ if(a==="atab")st.atab=v;
+ else if(a==="login"){if(!doLogin(false))return}
+ else if(a==="alogin"){if(!doLogin(true))return}
+ else if(a==="register"){if(!doReg())return}
+ else if(a==="logout"){st.user=null;st.atab="login";try{localStorage.removeItem(SESS)}catch(e){}}
+ else if(!u)return;
+ else if(a==="tab"){st.tab=v;if(v==="book"&&st.step===3)st.step=1}
+ else if(a==="date"){st.date=v;st.start=null}
+ else if(a==="svc"){st.svc=+v;st.start=null}
+ else if(a==="slot")st.start=+v;
+ else if(a==="to2")st.step=2;else if(a==="back1")st.step=1;
+ else if(a==="send")send();
+ else if(a==="pick"){st.start=+v;st.step=2}
+ else if(a==="again"){st.step=1;st.start=null}
+ else if(a==="gohist"){st.tab="hist"}
+ else if(a==="panel"&&u.role==="admin")st.panel=st.panel===v?null:v;
+ else if(a==="delask"&&u.role==="admin")st.del=v;
+ else if(a==="delno")st.del=null;
+ else if(a==="delyes"&&u.role==="admin")delUser(v);
+ else if(a==="setpw"&&u.role==="admin")setPw(v);
+ else if(a==="pf")st.pf=v;
+ else if((a==="done"||a==="cancel")&&u.role==="admin"){var b=load().bookings.filter(function(x){return x.id===v})[0];if(b){if(a==="done"){b.status="Bajarildi";var k=parseInt($("km"+v).value,10);if(k>0)b.km=k}else b.status="Bekor qilindi";save()}}
+ else if(a==="reset"&&u.role==="admin"){DB=null;try{localStorage.removeItem(KEY)}catch(e){}load();st.user="admin"}
+ draw();window.scrollTo(0,0)});
+document.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type!=="checkbox"){var b=document.querySelector("[data-main]");if(b)b.click()}});
+try{var s=localStorage.getItem(SESS);if(s&&load().users.some(function(x){return x.u===s})){enter(me.call(null)||load().users.filter(function(x){return x.u===s})[0])}}catch(e){}
+draw();
+</script>
+
+</body>
+</html>
